@@ -148,24 +148,13 @@ app_license = "mit"
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"purchase_management.tasks.all"
-# 	],
-# 	"daily": [
-# 		"purchase_management.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"purchase_management.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"purchase_management.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"purchase_management.tasks.monthly"
-# 	],
-# }
-
+scheduler_events = {
+    "cron": {
+        "* * * * *": [
+            "purchase_management.api.check_low_stock"
+        ]
+    }
+}
 # Testing
 # -------
 
